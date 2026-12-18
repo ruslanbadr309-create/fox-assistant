@@ -1,0 +1,9 @@
+{
+  "name": "Фокс — личный ИИ-помощник",
+  "short_name": "Фокс",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0e11",
+  "theme_color": "#101114"
+}
