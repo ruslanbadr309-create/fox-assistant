@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Фокс">
+<link rel="manifest" href="/manifest.webmanifest"><title>Фокс — личный ИИ</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0e11;--panel:#17191e;--panel2:#202229;--text:#f5f5f6;--muted:#92959f;--orange:#ff7a24;--line:#2a2c34}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#382014 0%,#151316 35%,var(--bg) 70%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}
+.app{max-width:760px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:18px 4px 14px;border-bottom:1px solid #ffffff0d}
+.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#ff9b45,#e64c12);display:grid;place-items:center;box-shadow:0 8px 28px #ff6b202c;font-size:27px}
+.brand{font-weight:750;font-size:20px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.status{margin-left:auto;color:#a6e4b7;font-size:12px;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#61d98b}
+main{flex:1;display:flex;flex-direction:column;padding:22px 0 12px;gap:14px}.welcome{text-align:center;padding:24px 10px 12px}.fox{font-size:62px;filter:drop-shadow(0 8px 18px #ff6b2040)}h1{font-size:27px;margin:12px 0 8px}.welcome p{color:var(--muted);line-height:1.5;margin:0 auto;max-width:390px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.quick button,.utility{background:linear-gradient(145deg,#1d1f25,#17191e);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--text);font:inherit;min-height:70px}.quick b{display:block;font-size:14px;margin-bottom:5px}.quick span{color:var(--muted);font-size:12px}
+#chat{display:flex;flex-direction:column;gap:12px;padding:4px 0 12px}.msg{max-width:90%;padding:13px 15px;border-radius:18px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:var(--panel2);border:1px solid #ffffff0b;border-bottom-left-radius:6px}.user{align-self:flex-end;background:linear-gradient(135deg,#f47a2c,#d95719);color:white;border-bottom-right-radius:6px}.typing{color:var(--muted);font-size:13px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.utility{min-height:0;padding:9px 12px;font-size:12px;text-align:center}.utility.active{border-color:var(--orange);color:#ffb27e}
+.composer{position:sticky;bottom:0;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0d0e1100,#0d0e11 18%);display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;min-height:50px;max-height:130px;border-radius:17px;border:1px solid #343640;background:#191b21;color:var(--text);padding:14px;font:inherit;outline:none}textarea:focus{border-color:#b95c2b}
+.round{width:50px;height:50px;border:0;border-radius:16px;background:var(--orange);color:#17100b;font-size:20px;font-weight:800}.round.secondary{background:#24262e;color:#eee;border:1px solid #363943}.round:disabled{opacity:.5}
+.notice{font-size:11px;color:#a9aab1;text-align:center;padding:8px 12px;border:1px solid #ffffff0d;border-radius:12px;background:#ffffff05}
+footer{text-align:center;color:#696c75;font-size:11px;padding:0 0 14px}
+@media(min-width:600px){.app{padding-left:26px;padding-right:26px}.welcome{padding-top:38px}}
+</style></head>
+<body><div class="app">
+<header><div class="logo">🦊</div><div><div class="brand">Фокс</div><div class="sub">Твой личный помощник</div></div><div class="status"><i class="dot"></i><span id="state">готов</span></div></header>
+<main><section class="welcome" id="welcome"><div class="fox">🦊</div><h1>Привет! Я Фокс.</h1><p>Помогу с задачами, идеями и планами. Напиши мне или воспользуйся голосом.</p></section>
+<div class="quick" id="quick">
+<button data-prompt="Помоги составить план на сегодня"><b>☀️ План на день</b><span>Разложим дела по шагам</span></button>
+<button data-prompt="Помоги придумать идею для проекта"><b>💡 Идеи</b><span>Обсудим и улучшим задумку</span></button>
+<button data-prompt="Помоги разобраться с задачей"><b>🎯 Решить задачу</b><span>Найдём решение</span></button>
+<button data-prompt="Расскажи, что ты умеешь"><b>✨ Возможности</b><span>Познакомимся поближе</span></button></div>
+<div class="tools"><button class="utility" id="voiceToggle">🔊 Голосовые ответы: выкл.</button><button class="utility" id="clear">Очистить диалог</button></div>
+<div id="chat" aria-live="polite"></div><div class="notice" id="notice">ИИ подключается через защищённый сервер. История диалога хранится на этом устройстве.</div></main>
+<div class="composer"><button class="round secondary" id="mic" aria-label="Голосовой ввод">🎙</button><textarea id="prompt" rows="1" placeholder="Напиши Фоксу..."></textarea><button class="round" id="send" aria-label="Отправить">➤</button></div>
+<footer>Фокс · личный ИИ-помощник</footer></div>
+<script>
+const chat=document.querySelector('#chat'),input=document.querySelector('#prompt'),welcome=document.querySelector('#welcome'),quick=document.querySelector('#quick'),state=document.querySelector('#state');
+const KEY='fox_chat_v2',VOICE='fox_voice_v1';let history=JSON.parse(localStorage.getItem(KEY)||'[]'),voice=localStorage.getItem(VOICE)==='1',busy=false;
+const voiceBtn=document.querySelector('#voiceToggle');function voiceLabel(){voiceBtn.textContent='🔊 Голосовые ответы: '+(voice?'вкл.':'выкл.');voiceBtn.classList.toggle('active',voice)}voiceLabel();
+function draw(){chat.innerHTML='';history.forEach(m=>add(m.content,m.role==='assistant'?'bot':'user',false));welcome.hidden=history.length>0;quick.hidden=history.length>0}
+function add(text,who,save=true){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.append(el);if(save){history.push({role:who==='bot'?'assistant':'user',content:text});localStorage.setItem(KEY,JSON.stringify(history.slice(-40)));}el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function speak(t){if(!voice||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=1;speechSynthesis.speak(u)}
+async function send(text){text=(text||input.value).trim();if(!text||busy)return;welcome.hidden=true;quick.hidden=true;input.value='';add(text,'user');busy=true;state.textContent='думаю…';const wait=document.createElement('div');wait.className='msg bot typing';wait.textContent='Фокс печатает…';chat.append(wait);
+try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.filter(m=>m.role==='user'||m.role==='assistant').slice(-20)})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Ошибка сервера');wait.remove();add(data.reply,'bot');speak(data.reply);}
+catch(e){wait.remove();add('Пока не удалось связаться с ИИ-сервером. '+e.message,'bot');}
+finally{busy=false;state.textContent='готов';}}
+document.querySelector('#send').onclick=()=>send();input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));
+voiceBtn.onclick=()=>{voice=!voice;localStorage.setItem(VOICE,voice?'1':'0');voiceLabel()};
+document.querySelector('#clear').onclick=()=>{if(confirm('Удалить историю диалога на этом устройстве?')){history=[];localStorage.removeItem(KEY);draw()}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.querySelector('#mic');
+if(SR){mic.onclick=()=>{const r=new SR();r.lang='ru-RU';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;send()};r.onerror=()=>add('Не удалось распознать речь. Попробуй ещё раз.','bot');r.start()}}else{mic.disabled=true;mic.title='Голосовой ввод не поддерживается браузером'};
+draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script></body></html>
